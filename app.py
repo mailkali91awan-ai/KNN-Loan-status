@@ -27,7 +27,7 @@ def load_model_and_schema():
     df = pd.read_csv(csv_path)
 
     # >>> use the same target column name as in Kaggle <<<
-    target_col = "Loan_Status"   # change if different
+    target_col = "loan_status"   # change if different
 
     X = df.drop(columns=[target_col])
 
@@ -100,4 +100,5 @@ if st.button("Predict loan status"):
         class_labels = model.named_steps["knn"].classes_
         st.write("Class probabilities:")
         for label, p in zip(class_labels, proba):
+
             st.write(f"- {label}: {p:.3f}")
